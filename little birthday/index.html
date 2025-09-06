@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy 18th Birthday ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eaf6ff;
+      --accent1: #4a90e2;
+      --accent2: #5dade2;
+      --accent3: #85c1e9;
+      --text: #1b2631;
+      --muted: #566573;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+      color: white;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      margin: 0;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin: 10px 0 20px;
+    }
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: var(--radius);
+      background: white;
+      color: var(--accent1);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.05); }
+
+    /* Floating balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: var(--accent1);
+      border-radius: 50% 50% 50% 50%;
+      animation: floatUp 10s infinite ease-in;
+      opacity: 0.8;
+    }
+    .balloon:before {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 60px;
+      background: #fff;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .balloon:nth-child(2) { left: 20%; background: var(--accent2); animation-duration: 12s; }
+    .balloon:nth-child(3) { left: 40%; background: var(--accent3); animation-duration: 15s; }
+    .balloon:nth-child(4) { left: 60%; background: var(--accent1); animation-duration: 11s; }
+    .balloon:nth-child(5) { left: 80%; background: var(--accent2); animation-duration: 14s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .memories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .memories img {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius);
+      object-fit: cover;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .memories img:hover { transform: scale(1.05); }
+
+    .message {
+      background: white;
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .signature {
+      margin-top: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--accent2);
+    }
+
+    .cake {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .candle {
+      width: 10px;
+      height: 40px;
+      background: var(--accent1);
+      margin: auto;
+      position: relative;
+    }
+    .flame {
+      width: 20px;
+      height: 30px;
+      background: radial-gradient(circle, #a9d6ff, #4a90e2);
+      border-radius: 50%;
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 1s infinite;
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); opacity: 1; }
+      50% { transform: translateX(-48%) scale(1.1); opacity: 0.8; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+    .blow-btn {
+      margin-top: 20px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--accent1);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .tile {
+      background: white;
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 100px;
+    }
+    .tile .num { font-size: 1.8rem; font-weight: 700; color: var(--accent1); }
+    .tile .lbl { font-size: 0.9rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <h1>Happy 18th Birthday, Little! 🎉</h1>
+    <p>10 years of friendship, laughter, and memories 💖</p>
+    <button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">See Memories</button>
+  </header>
+
+  <section id="memories">
+    <h2>Our Memories</h2>
+    <div class="memories">
+      <img src="assets/pic1.jpg" alt="Memory 1">
+      <img src="assets/pic2.jpg" alt="Memory 2">
+      <img src="assets/pic3.jpg" alt="Memory 3">
+    </div>
+  </section>
+
+  <section id="message">
+    <h2>A Special Note</h2>
+    <div class="message">
+      Broo, <br><br>
+      Happy 18th! Behencho ami jni na ki likhbo. Amr mukhe oto modhu naiga but tuito brain read krte paris tai buijhe ne. Modi ke bhot deis plzzz...  💕
+      <div class="signature">— From Me ✨</div>
+      <div class="cake">
+        <div class="candle"><div class="flame" id="flame"></div></div>
+        <button class="blow-btn" onclick="blowCandle()">Blow the Candle 🕯️</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="countdown">
+    <h2>Countdown to 19 🎂</h2>
+    <div class="countdown">
+      <div class="tile"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+      <div class="tile"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+      <div class="tile"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
+      <div class="tile"><div class="num" id="s">00</div><div class="lbl">Seconds</div></div>
+    </div>
+  </section>
+
+  <footer>
+    Made with ❤️ for Bro · Balloons 🎈 & Candle 🕯️ just for you
+  </footer>
+
+  <script>
+    // Countdown
+    function nextBirthday(){
+      const now = new Date();
+      const bday = new Date(now.getFullYear()+1, 8, 6); // Sept 6th next year
+      return bday;
+    }
+    function updateCountdown(){
+      const t = nextBirthday() - new Date();
+      const s = Math.floor(t/1000);
+      const d = Math.floor(s/86400);
+      const h = Math.floor((s%86400)/3600);
+      const m = Math.floor((s%3600)/60);
+      const sec = s%60;
+      document.getElementById('d').textContent = d;
+      document.getElementById('h').textContent = h;
+      document.getElementById('m').textContent = m;
+      document.getElementById('s').textContent = sec;
+    }
+    setInterval(updateCountdown,1000);
+    updateCountdown();
+
+    // Blow candle
+    function blowCandle(){
+      document.getElementById('flame').classList.add('hidden');
+      alert('🎉 The candle is blown out! Make a wish! ✨');
+    }
+  </script>
+</body>
+</html>
